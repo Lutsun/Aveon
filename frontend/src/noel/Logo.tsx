@@ -1,0 +1,6 @@
+// Logo AVEON coiffé du bonnet du Père Noël
+export default function Logo({ height = 28, className = 'block overflow-visible' }: { height?: number; className?: string }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="19 17 1604 350" height={height} fill="currentColor" ><path fillRule="evenodd" d="M156 32L191 121L97 359L19 359ZM170 23L240 23L380 359L302 359L275 291L161 291L183 228L247 228ZM312 23L389 23L520 359L446 359ZM586 23L660 23L660 38L533 348L497 256ZM719 17L892 17L892 86L788 86L788 155L879 155L879 224L788 224L788 294L898 294L898 362L719 362ZM1325 55L1397 163L1397 359L1325 359ZM1325 23L1404 23L1622 359L1545 359ZM1548 23L1620 23L1620 324L1548 213ZM945 191.500a174.500 174.500 0 1 0 349 0a174.500 174.500 0 1 0 -349 0ZM1017 191.500a102.500 108 0 1 0 205 0a102.500 108 0 1 0 -205 0Z"></path><g transform="translate(6 -6) rotate(-13 190 0)"><path fill="#D3121F" d="M292 -10C296 -120 262 -262 168 -274C92 -282 34 -226 12 -140C52 -186 92 -178 102 -128C110 -88 104 -46 92 -10Z"></path><path fill="#970913" d="M292 -10C296 -120 262 -262 168 -274C222 -226 240 -120 226 -10Z"></path><circle cx="10" cy="-122" r="42" fill="#fff"></circle><rect x="66" y="-38" width="252" height="62" rx="31" fill="#fff"></rect><rect x="78" y="24" width="228" height="15" rx="7" fill="#101C3E" opacity=".75"></rect></g></svg>
+  );
+}
