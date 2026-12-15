@@ -30,8 +30,8 @@ export default function Fermeture() {
   return (
     <div className="fermeture">
       <picture>
-        <source media="(max-width: 760px)" srcSet="/noel/drop-m.webp" />
-        <img className="fond" src="/noel/drop.webp" alt="Le logo AVEON tricoté en écru sur un pull rouge, entre des rennes et des flocons, éclairé dans la nuit" />
+        <source media="(max-width: 760px), (max-width: 1240px) and (orientation: portrait)" srcSet="/noel/drop-m.webp" />
+        <img className="fond" src="/noel/drop.webp" alt="AVEON tricoté en écru sur un pull rouge, entre une rangée de rennes et une rangée de flocons, sous un projecteur" />
       </picture>
       <div className="voile" />
       <Neige className="flocons" flocons={140} taille={16} vitesse={0.55} opacite={0.8} />
@@ -45,18 +45,7 @@ export default function Fermeture() {
       </header>
 
       <main className="bas">
-        <div className="annonce">
-          <h1>Winter Drop</h1>
-          <p>Les pulls AVEON sortent le {DATE} à minuit. D’ici là, la boutique est fermée.</p>
-          <div className="acts">
-            <a className="btn" href={whatsapp('Salut AVEON ! Préviens-moi quand le Winter Drop sort.')} target="_blank" rel="noopener noreferrer">
-              Préviens-moi sur WhatsApp
-            </a>
-            <a className="ask" href={whatsapp("Salut AVEON ! J'ai une question sur ma commande en cours.")} target="_blank" rel="noopener noreferrer">
-              Une commande en cours&nbsp;?
-            </a>
-          </div>
-        </div>
+        <h1>Winter Drop</h1>
         <div className="compte" role="timer" aria-label={`Ouverture dans ${temps[0]} jours, ${temps[1]} heures et ${temps[2]} minutes`}>
           {temps.map((v, i) => (
             <div key={i}>
@@ -66,6 +55,15 @@ export default function Fermeture() {
               <span className="unite" aria-hidden="true">{UNITES[i]}</span>
             </div>
           ))}
+        </div>
+        <p>Les pulls AVEON sortent le {DATE} à minuit. D’ici là, la boutique est fermée.</p>
+        <div className="acts">
+          <a className="btn" href={whatsapp('Salut AVEON ! Préviens-moi quand le Winter Drop sort.')} target="_blank" rel="noopener noreferrer">
+            Préviens-moi sur WhatsApp
+          </a>
+          <a className="ask" href={whatsapp("Salut AVEON ! J'ai une question sur ma commande en cours.")} target="_blank" rel="noopener noreferrer">
+            Une commande en cours&nbsp;?
+          </a>
         </div>
       </main>
     </div>
