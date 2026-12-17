@@ -6,7 +6,7 @@
  * de fermeture. La boutique se rouvre toute seule ensuite. Mettre null pour ouvrir
  * tout de suite. (L'heure de Dakar est l'heure UTC, d'où le « Z » final.)
  */
-export const THEME: 'classique' | 'noel' = 'classique';
+export const THEME: 'classique' | 'noel' = 'noel';
 export const REOUVERTURE: string | null = '2026-12-20T00:00:00Z';
 
 export function boutiqueFermee(): boolean {

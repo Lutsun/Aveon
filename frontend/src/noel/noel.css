@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap');
+
+/* Thème de Noël. Tout est sous .noel pour ne jamais toucher au design classique. */
+.noel {
+  --rouge: #B3121D; --rouge-fonce: #8F0B14; --encre: #14203A; --nuit: #0B1A38; --sapin: #12352B;
+  --glace: #B4BFD9; --neige: #E9EEF6; --or: #E7C687;
+  --ciel: #0C1324; --fond: #05070D; --panneau: #0B0F1A; --texte: #EEF1F6; --doux: #A3ACBD; --filet: rgba(255, 255, 255, .12);
+  --studio: radial-gradient(70% 60% at 50% 40%, #2B3450 0, #141A2A 55%, #0B0F1A 100%);
+  --bord: clamp(20px, 4.6vw, 68px);
+  min-height: 100vh; display: flex; flex-direction: column; overflow: clip;
+  background: var(--fond); color: var(--texte);
+  font: 400 18px/1.5 'Host Grotesk', Arial, sans-serif;
+}
+.noel :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.noel .titre { font-weight: 700; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
+.noel .neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.noel .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; background: #fff; color: #0B1226; font-weight: 600; text-align: center; transition: background .25s, color .25s; }
+.noel .bouton:hover { background: #C21A24; color: #fff; }
+.noel .bouton:disabled { background: #3A4256; color: #A3ACBD; cursor: not-allowed; }
+.noel .bouton.clair { background: #fff; color: var(--rouge-fonce); }
+.noel .bouton.clair:hover { background: var(--or); }
+.noel .lien { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.noel .lien:hover { color: var(--or); }
+.noel .manque { color: #FF8F94; font-weight: 600; }
+
+
+/* En-tête */
+.noel .entete { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px var(--bord) 84px; background: radial-gradient(80% 140% at 50% 0, #121A2E 0, var(--fond) 70%); color: #fff; font-size: 17px; font-weight: 600; border-bottom: 1px solid rgba(231, 198, 135, .22); }
+.noel .entete:not(.flottant) { overflow: hidden; border-bottom: 0; background: radial-gradient(60% 120% at 50% 100%, rgba(255, 196, 120, .07), transparent 70%), linear-gradient(#070A14, var(--ciel)); }
+.noel .entete.flottant { position: absolute; inset: 0 0 auto; padding-bottom: 64px; border-bottom: 0; background: linear-gradient(rgba(5, 7, 13, .7), rgba(5, 7, 13, 0)); }
+.noel .entete:not(.flottant) .guirlande { top: auto; bottom: 6px; height: 70px; }
+.noel .entete > a, .noel .entete nav { position: relative; }
+.noel .entete nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 32px); }
+.noel .entete nav > a, .noel .entete nav > button { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; color: rgba(238, 241, 246, .82); font-weight: 500; transition: color .25s; }
+.noel .entete nav > a:hover, .noel .entete nav > button:hover { color: #fff; }
+.noel .reseaux { display: inline-flex; align-items: center; gap: 4px; }
+.noel .icone { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; color: rgba(238, 241, 246, .82); transition: color .25s; }
+.noel .icone:hover { color: var(--or); }
+.noel .entete .sac { width: 44px; justify-content: center; }
+.noel .compte { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #C21A24; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--fond); }
+.noel .entete :focus-visible { outline-color: #fff; }
+.noel .congere { position: absolute; left: 0; bottom: -1px; width: 100%; height: 34px; fill: var(--neige); filter: drop-shadow(0 -4px 6px rgba(50, 0, 6, .35)); }
+
+/* Guirlande lumineuse */
+.noel .guirlande { position: absolute; z-index: 5; left: 0; right: 0; top: 96px; height: 90px; pointer-events: none; }
+.noel .guirlande svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.noel .guirlande span { position: absolute; width: 9px; height: 13px; margin: -2px 0 0 -4.5px; border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 6px 1px var(--c), 0 0 22px 6px var(--h); animation: ac-scintille 3.2s ease-in-out infinite; animation-delay: var(--d); }
+.noel .guirlande span::before { content: ''; position: absolute; left: 2px; top: -5px; width: 5px; height: 6px; border-radius: 1px; background: #1E2230; }
+@keyframes ac-scintille { 0%, 100% { opacity: 1; } 45% { opacity: .35; box-shadow: 0 0 3px 0 var(--c); } 55% { opacity: 1; } }
+
+
+/* Titre des pages */
+.noel .bandeau.avec-decor { padding-top: clamp(84px, 9vw, 130px); }
+/* Checkout : la lune et le traîneau du Père Noël */
+.noel .ciel { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.noel .lune { position: absolute; right: clamp(24px, 9vw, 160px); top: clamp(24px, 4vw, 56px); width: clamp(70px, 8vw, 120px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #FFF6E2 0, #F1DDB0 45%, #D9B977 100%); box-shadow: 0 0 40px 8px rgba(255, 228, 170, .35), 0 0 140px 40px rgba(255, 210, 150, .14); }
+.noel .vol { position: absolute; left: 0; top: 3%; width: clamp(200px, 22vw, 340px); animation: noel-vol 16s cubic-bezier(.4, .1, .45, 1) infinite; }
+.noel .vol img { display: block; width: 100%; filter: drop-shadow(0 0 10px rgba(255, 220, 160, .45)); animation: noel-trot .9s ease-in-out infinite; }
+.noel .vol::before { content: ''; position: absolute; right: 88%; top: 72%; width: 70%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255, 226, 170, .7)); box-shadow: 0 0 12px 2px rgba(255, 220, 160, .35); transform: rotate(4deg); transform-origin: right; }
+@keyframes noel-vol {
+  0% { transform: translate(-110%, 30px) rotate(-5deg); opacity: 0; }
+  4% { opacity: 1; }
+  48% { opacity: 1; }
+  56% { transform: translate(calc(100vw + 10%), -20px) rotate(-3deg); opacity: 0; }
+  100% { transform: translate(calc(100vw + 10%), -20px); opacity: 0; }
+}
+@keyframes noel-trot { 50% { transform: translateY(-4px); } }
+.noel .trajet { display: flex; width: min(100%, 420px); margin-top: 18px; }
+.noel .trajet li { position: relative; flex: 1; padding-top: 24px; text-align: center; font-size: 15px; font-weight: 500; color: var(--doux); }
+.noel .trajet li:not(:last-child)::before { content: ''; position: absolute; left: 50%; right: -50%; top: 6px; height: 1px; background: rgba(231, 198, 135, .3); }
+.noel .trajet li::after { content: ''; position: absolute; left: calc(50% - 5.5px); top: 1px; width: 11px; height: 11px; border-radius: 50%; background: var(--fond); box-shadow: inset 0 0 0 1px rgba(231, 198, 135, .6); }
+.noel .trajet .faite { color: var(--texte); }
+.noel .trajet .faite::before { background: var(--or); }
+.noel .trajet .faite::after { background: var(--or); }
+.noel .trajet .en-cours { color: #fff; }
+.noel .trajet .en-cours::after { background: var(--or); box-shadow: 0 0 0 4px rgba(231, 198, 135, .25), 0 0 16px 4px rgba(255, 220, 160, .6); }
+.noel .bandeau { position: relative; overflow: hidden; padding: clamp(28px, 3.4vw, 48px) var(--bord) clamp(40px, 4.4vw, 64px); text-align: center; background: radial-gradient(50% 80% at 50% 0, rgba(255, 196, 120, .06), transparent 70%), linear-gradient(var(--ciel), var(--fond)); }
+.noel .bandeau .contenu { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.noel .bandeau .titre { font-size: clamp(40px, 5vw, 72px); }
+.noel .bandeau p { max-width: 560px; font-size: 18px; color: var(--doux); }
+.noel .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 20px; }
+
+/* Accueil */
+/* Collection : la guirlande */
+.noel .tete-liste { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: clamp(28px, 3.4vw, 48px) var(--bord) clamp(36px, 4vw, 56px); text-align: center; background: radial-gradient(50% 80% at 50% 0, rgba(255, 196, 120, .06), transparent 70%), linear-gradient(var(--ciel), var(--fond)); }
+.noel .tete-liste .titre { font-size: clamp(40px, 5vw, 72px); }
+.noel .tete-liste .total { font-size: 16px; color: var(--doux); font-variant-numeric: tabular-nums; }
+.noel .barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin: 0 var(--bord); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); background: var(--fond); }
+.noel .onglets { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 36px); }
+.noel .onglets button { position: relative; min-height: 56px; padding: 0; font-size: 16px; font-weight: 500; color: var(--doux); transition: color .2s; }
+.noel .onglets button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.noel .onglets button:hover { color: #fff; }
+.noel .onglets button[aria-pressed=true] { color: #fff; }
+.noel .onglets button[aria-pressed=true]::after { transform: none; }
+.noel .onglets .nombre { margin-left: 6px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--doux); vertical-align: 1px; }
+.noel .tri { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--doux); }
+.noel .tri select { min-height: 56px; padding: 0 22px 0 4px; border: 0; color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' fill='none' stroke='%23EEF1F6' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center; }
+.noel .tri option { background: #0B0F1A; color: #EEF1F6; }
+.noel .etendoir { position: relative; margin-top: -1px; background: radial-gradient(110% 40% at 50% 0, #1A2340 0, #0E1424 60%, #0B0F1A 100%); }
+.noel .chute { position: absolute; inset: 0; pointer-events: none; }
+.noel .chute canvas { position: sticky; top: 0; width: 100%; height: 100vh; max-height: 1100px; }
+.noel .corde { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 28px); padding: clamp(12px, 1.6vw, 24px) var(--bord) clamp(64px, 7vw, 110px); }
+.noel .piece { position: relative; display: flex; flex-direction: column; }
+.noel .piece.attente { aspect-ratio: 4 / 5; background: rgba(255, 255, 255, .04); }
+
+/* Le cadre studio : nuit bleutée, halo doré, sol sombre */
+.noel .cadre { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: radial-gradient(75% 55% at 50% 40%, #2C3554 0, #151B2D 55%, #0A0E18 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.noel .cadre::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 30% at 50% 30%, rgba(231, 198, 135, .14), transparent 70%); opacity: .6; transition: opacity .6s; }
+.noel .cadre::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 7%; height: 22px; background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent); filter: blur(3px); }
+.noel .cadre img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 9% 8% 11%; transition: opacity .55s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.noel .cadre .revers { opacity: 0; transform: scale(.97); }
+.noel .piece:hover .cadre::before { opacity: 1; }
+.noel .recto-verso:hover .face { opacity: 0; transform: scale(1.03); }
+.noel .recto-verso:hover .revers { opacity: 1; transform: none; }
+.noel .pastille { position: absolute; z-index: 2; left: 16px; top: 16px; padding: 5px 11px; border: 1px solid rgba(231, 198, 135, .55); background: rgba(10, 14, 24, .6); color: var(--or); font-size: 13px; font-weight: 600; backdrop-filter: blur(4px); }
+.noel .epuisee .cadre img { filter: grayscale(.7) brightness(.6); }
+.noel .etiquette { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 18px; }
+.noel .etiquette h2 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.noel .etiquette h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.noel .etiquette b { font-weight: 500; white-space: nowrap; color: var(--or); }
+.noel .tailles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 40px; margin-top: 12px; font-size: 14px; }
+.noel .tailles > span { font-weight: 600; color: var(--doux); }
+.noel .tailles > a { text-decoration: underline; text-underline-offset: 4px; }
+.noel .tailles button { min-width: 44px; min-height: 40px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, .16); font-weight: 500; color: rgba(238, 241, 246, .85); transition: background .2s, color .2s, border-color .2s; }
+.noel .tailles button:hover { border-color: #fff; background: #fff; color: #0B1226; }
+.noel .tailles button.ok { border-color: var(--or); background: var(--or); color: #2A0509; }
+.noel .annonce { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin: clamp(8px, 1.4vw, 20px) 0 clamp(48px, 5.6vw, 84px); background: radial-gradient(90% 70% at 50% 0, #7A0E17 0, #4A070D 48%, #24040A 100%); color: #fff; border-top: 1px solid rgba(231, 198, 135, .3); border-bottom: 1px solid rgba(231, 198, 135, .3); }
+.noel .annonce img { width: 100%; height: 100%; min-height: 420px; max-height: 520px; object-fit: cover; }
+.noel .annonce > div { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px var(--bord); }
+.noel .annonce .titre { font-size: clamp(40px, 4.8vw, 72px); }
+.noel .annonce p { max-width: 380px; font-size: 20px; }
+
+/* Fiche produit */
+.noel .fiche { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--fond); }
+.noel .vitrine { position: relative; overflow: hidden; min-height: min(88vh, 860px); padding-bottom: 120px; background: var(--studio); }
+.noel .tirage { position: relative; display: grid; place-items: center; height: min(66vh, 680px); padding: 36px var(--bord) 0; animation: noel-pose .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes noel-pose { from { transform: translateY(18px) rotate(-1deg); opacity: .4; } }
+.noel .tirage img { max-width: 100%; max-height: 100%; min-height: 0; padding: 12px; background: #fff; object-fit: contain; box-shadow: 16px 24px 34px rgba(0, 0, 0, .5); }
+.noel .vues { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; gap: 10px; }
+.noel .vues button { width: 72px; height: 72px; padding: 4px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); }
+.noel .vues button[aria-pressed=true] { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+.noel .vues img { width: 100%; height: 100%; object-fit: contain; }
+/* Pulls : le vêtement détouré en grand, sans carte blanche, posé sur un halo */
+.noel .studio-pull .tirage { height: min(74vh, 760px); padding-top: 28px; }
+.noel .studio-pull .tirage::before { content: ""; position: absolute; inset: 8% 12% 4%; background: radial-gradient(closest-side, rgba(231, 198, 135, .16), transparent 70%); pointer-events: none; }
+.noel .studio-pull .tirage::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 2%; height: 26px; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent); filter: blur(4px); }
+.noel .studio-pull .tirage img { position: relative; z-index: 1; padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45)); image-rendering: auto; }
+.noel .studio-pull .vues button { position: relative; width: 88px; height: 100px; padding: 6px 6px 22px; }
+.noel .studio-pull .vues span { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 12px; color: var(--doux); }
+.noel .studio-pull .vues button[aria-pressed=true] span { color: var(--or); }
+.noel .details { padding: clamp(28px, 4vw, 60px) var(--bord) clamp(40px, 5vw, 72px); }
+.noel .retour { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.noel .details .titre { margin-top: 18px; font-size: clamp(42px, 5vw, 74px); }
+.noel .montant { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 18px 0 22px; font-size: 26px; font-weight: 600; }
+.noel .montant { color: var(--or); font-weight: 400; }
+.noel .montant span { font-size: 17px; font-weight: 500; color: #FF8F94; }
+.noel .details p { max-width: 34em; }
+.noel .details > p:not(.montant):not(.manque):not(.epuise) { color: var(--doux); }
+.noel .retour { color: rgba(238, 241, 246, .8); }
+.noel fieldset { margin-top: 28px; }
+.noel legend { font-weight: 500; font-size: 15px; color: var(--doux); }
+.noel .choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.noel .choix button { min-width: 58px; min-height: 52px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .22); color: var(--texte); font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+.noel .choix button:hover { border-color: rgba(255, 255, 255, .55); }
+.noel .choix button[aria-pressed=true] { background: #fff; border-color: #fff; color: #0B1226; }
+.noel fieldset .manque { margin-top: 10px; }
+.noel .achat { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.noel .achat .bouton { flex: 1 1 260px; }
+.noel .quantite { display: inline-flex; align-items: center; border: 1px solid rgba(255, 255, 255, .22); }
+.noel .quantite button { width: 48px; height: 54px; font-size: 22px; }
+.noel .quantite button:hover:not(:disabled) { background: rgba(255, 255, 255, .1); }
+.noel .quantite button:disabled { opacity: .35; }
+.noel .quantite output { min-width: 34px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.noel .epuise { margin-top: 28px; font-weight: 700; }
+.noel .infos { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(231, 198, 135, .22); font-size: 16px; color: var(--doux); }
+.noel .infos li + li { margin-top: 6px; }
+.noel .suite { background: radial-gradient(110% 60% at 50% 0, #1A2340 0, #0E1424 60%, #0B0F1A 100%); border-top: 1px solid var(--filet); }
+.noel .suite > .titre { padding: clamp(48px, 5.6vw, 84px) var(--bord) clamp(28px, 3vw, 44px); font-size: clamp(36px, 4.6vw, 68px); }
+
+/* Panier, commande, confirmation */
+.noel .page { position: relative; flex: 1; width: 100%; max-width: 1400px; margin: 0 auto; padding: clamp(24px, 3.4vw, 52px) var(--bord) clamp(64px, 8vw, 120px); }
+.noel .page > .titre { font-size: clamp(44px, 5.8vw, 86px); }
+.noel .deux { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 40px clamp(32px, 5vw, 80px); margin-top: clamp(28px, 3.4vw, 48px); }
+.noel .ligne { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; padding: 18px 0; }
+.noel .ligne + .ligne { border-top: 1px solid var(--filet); }
+.noel .lignes .ligne:first-child { padding-top: 0; }
+.noel .vignette { width: 100%; aspect-ratio: 1; padding: 6%; object-fit: contain; background: var(--studio); }
+.noel .ligne .haut { display: flex; justify-content: space-between; gap: 16px; }
+.noel .ligne .haut a > * { display: block; }
+.noel .ligne .somme { white-space: nowrap; font-weight: 500; color: var(--or); }
+.noel .ligne .bas { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 16px; }
+.noel .ligne .quantite button { width: 44px; height: 44px; }
+.noel .recap { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.6vw, 36px); background: var(--panneau); border: 1px solid rgba(231, 198, 135, .22); }
+.noel aside.recap { position: sticky; top: 24px; }
+.noel .recap > p:not(.manque) { display: flex; justify-content: space-between; gap: 20px; }
+.noel .recap > p > :last-child { white-space: nowrap; }
+.noel .recap .gros { align-items: baseline; padding-top: 14px; border-top: 1px solid var(--filet); }
+.noel .recap .gros b { font-size: 28px; letter-spacing: -.02em; }
+.noel .recap .bouton { margin-top: 6px; }
+.noel .recap .lien { align-self: center; }
+.noel .recap li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; font-size: 17px; }
+.noel .recap li + li { margin-top: 10px; }
+.noel .recap li b { display: block; }
+.noel .formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+.noel .formulaire .large { grid-column: 1 / -1; }
+.noel .formulaire label { font-size: 15px; font-weight: 500; color: var(--doux); }
+.noel .formulaire input, .noel .formulaire textarea { display: block; width: 100%; min-height: 54px; margin-top: 6px; padding: 13px 16px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 0; background: rgba(255, 255, 255, .04); color: var(--texte); font-size: 18px; font-weight: 400; }
+.noel .formulaire ::placeholder { color: #7C869A; opacity: 1; }
+.noel .formulaire :is(input, textarea):focus { outline: 2px solid var(--or); outline-offset: -1px; border-color: transparent; }
+.noel .relecture section + section { margin-top: 32px; }
+.noel .relecture h2 { margin-bottom: 8px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.noel .relecture p { max-width: 34em; color: var(--doux); }
+.noel .relecture p + p { margin-top: 8px; }
+.noel .merci { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: 32px clamp(32px, 6vw, 96px); }
+.noel .paquet { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 50% 0, #7A0E17 0, #4A070D 48%, #24040A 100%); }
+.noel .paquet img { width: 100%; filter: drop-shadow(18px 22px 16px rgba(0, 0, 0, .5)); }
+.noel .merci .titre { font-size: clamp(42px, 5vw, 74px); }
+.noel .merci p { max-width: 34em; }
+.noel .merci > div > p { margin: 22px 0; font-size: 20px; }
+.noel .merci .recap { margin: 30px 0 12px; font-size: 17px; }
+.noel .souci { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: clamp(32px, 6vw, 90px) 0; }
+.noel .etendoir .souci { position: relative; padding-left: var(--bord); padding-right: var(--bord); }
+.noel .souci .titre { font-size: clamp(42px, 6vw, 88px); max-width: 10em; }
+.noel .souci p { font-size: 20px; color: var(--doux); }
+.noel .chargement { min-height: 50vh; }
+
+/* Panier latéral */
+.noel .lateral { width: min(100%, 480px); max-width: none; height: 100%; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid rgba(231, 198, 135, .22); background: var(--panneau); color: var(--texte); }
+.noel .lateral[open] { animation: noel-tiroir .4s cubic-bezier(.2, .8, .2, 1); }
+@keyframes noel-tiroir { from { transform: translateX(100%); } }
+.noel .lateral::backdrop { background: rgba(0, 0, 0, .7); }
+.noel .feuille { display: flex; flex-direction: column; height: 100%; }
+.noel .lateral .tete { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 14px; }
+.noel .lateral .tete .titre { font-size: 36px; }
+.noel .lateral ul { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px; }
+.noel .lateral .ligne { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; font-size: 17px; }
+.noel .lateral .total { display: flex; flex-direction: column; gap: 10px; padding: 18px 24px 16px; background: #121828; border-top: 1px solid var(--filet); }
+.noel .lateral .total p { display: flex; justify-content: space-between; align-items: baseline; }
+.noel .lateral .total b { font-size: 24px; }
+.noel .lateral .total .lien { align-self: center; }
+.noel .vide { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 24px 40px; text-align: center; }
+.noel .vide img { width: 72%; filter: drop-shadow(12px 14px 10px rgba(0, 0, 0, .5)); }
+.noel .message { position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); pointer-events: none; }
+.noel .message p { display: flex; align-items: center; gap: 4px 20px; min-height: 56px; padding: 6px 22px; background: #fff; color: #0B1226; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.noel .message button { min-height: 44px; pointer-events: auto; text-decoration: underline; text-underline-offset: 5px; }
+.noel .message[data-type=error] p { background: #8A0C15; color: #fff; }
+
+/* Pied de page */
+
+/* Pied de page */
+.noel .pied { position: relative; margin-top: auto; overflow: hidden; padding: clamp(64px, 7vw, 112px) var(--bord) 0; background: radial-gradient(60% 80% at 15% 0, rgba(231, 198, 135, .08), transparent 70%), linear-gradient(#070A14, #04050A); border-top: 1px solid var(--filet); }
+.noel .pied .haut { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(32px, 6vw, 96px); }
+.noel .voeux { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.noel .voeux .titre { font-size: clamp(36px, 4.2vw, 60px); max-width: 8em; }
+.noel .colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-content: start; padding-top: 8px; }
+.noel .colonnes h2 { margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--or); }
+.noel .colonnes a, .noel .colonnes p { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--doux); font-size: 16px; line-height: 1.4; }
+.noel .colonnes p { min-height: 0; margin-bottom: 10px; }
+.noel .colonnes a:hover { color: #fff; }
+.noel .signature { position: relative; z-index: 1; margin: clamp(48px, 6vw, 96px) 0 -2.2%; color: rgba(255, 255, 255, .05); opacity: .9; pointer-events: none; -webkit-mask-image: linear-gradient(#000 30%, transparent 96%); mask-image: linear-gradient(#000 30%, transparent 96%); }
+.noel .signature svg { width: 100%; height: auto; }
+.noel .signature svg g { display: none; }
+.noel .bas { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 18px 0 22px; border-top: 1px solid var(--filet); font-size: 14px; color: var(--doux); }
+.noel .bas .reseaux { margin-right: -10px; }
+.noel .pied.compact { padding: 0 var(--bord); background: var(--fond); }
+.noel .pied.compact .bas { border-top: 0; }
+
+@media (max-width: 1100px) {
+  .noel .corde { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .noel .pied .haut { grid-template-columns: minmax(0, 1fr); }
+  .noel .colonnes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .noel .vol { top: 6%; width: 220px; }
+  .noel .lune { width: 56px; }
+  .noel .annonce, .noel .fiche, .noel .deux, .noel .merci { grid-template-columns: minmax(0, 1fr); }
+  .noel .annonce img { min-height: 0; max-height: none; aspect-ratio: 1.5; }
+  .noel .vitrine { min-height: 0; padding-bottom: 116px; }
+  .noel .tirage { height: 480px; max-height: 110vw; }
+  .noel aside.recap { position: static; }
+  .noel .paquet { max-height: 340px; }
+  .noel .paquet img { width: 62%; margin: -6% auto; }
+}
+@media (max-width: 760px) {
+  .noel .entete nav > .grand-ecran, .noel .entete nav > a.active { display: none; }
+  .noel .entete { padding-top: 28px; }
+  .noel .onglets { gap: 0 20px; }
+  .noel .onglets button { min-height: 50px; font-size: 15px; }
+  .noel .tri { width: 100%; justify-content: space-between; border-top: 1px solid var(--filet); }
+  .noel .tri select { min-height: 48px; }
+  .noel .corde { gap: 32px 12px; padding-left: 14px; padding-right: 14px; }
+  .noel .etiquette { flex-direction: column; gap: 2px; margin-top: 12px; }
+  .noel .etiquette h2 { font-size: 16px; }
+  .noel .tailles { gap: 4px; margin-top: 8px; }
+  .noel .tailles button { min-width: 36px; min-height: 36px; padding: 0 6px; font-size: 13px; }
+  .noel .pastille { left: 10px; top: 10px; font-size: 12px; }
+  .noel .ligne { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; }
+    }
+@media (max-width: 480px) {
+  .noel .formulaire { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel *, .noel *::before, .noel *::after { animation: none !important; transition: none !important; }
+}

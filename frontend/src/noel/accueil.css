@@ -1,0 +1,117 @@
+/* Accueil Winter Drop : nuit, velours rouge, or et neige. Tout est sous .noel .ac. */
+@property --x { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
+@property --y { syntax: '<percentage>'; inherits: true; initial-value: 42%; }
+
+.noel .ac { display: flex; flex-direction: column; flex: 1; background: #05070D; color: #EEF1F6; font-size: 17px; }
+.noel .ac h1, .noel .ac h2 { font-weight: 700; text-wrap: balance; }
+.noel .ac :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.noel .ac .bord { position: relative; z-index: 4; padding: 0 var(--bord); }
+.noel .ac .neige { z-index: 3; }
+.noel .ac .blanc { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; background: #fff; color: #0B1226; font-weight: 600; font-size: 16px; transition: background .3s, color .3s; }
+.noel .ac .blanc:hover { background: #C21A24; color: #fff; }
+.noel .ac .souligne { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: rgba(238, 241, 246, .86); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.noel .ac .souligne:hover { color: #fff; }
+.noel .ac .halo { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; filter: blur(40px); background: radial-gradient(circle, rgba(255, 196, 110, .5), rgba(255, 160, 80, 0) 70%); }
+
+/* Ouverture : la maille sous un projecteur */
+.noel .ouverture { position: relative; height: min(clamp(640px, 61vw, 940px), 100svh); min-height: 560px; overflow: hidden; background: #03050C; cursor: crosshair; }
+.noel .ouverture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; }
+.noel .ouverture .petit { display: none; }
+.noel .ouverture .sombre { filter: brightness(.26) saturate(.7); }
+.noel .ouverture .eclaire {
+  -webkit-mask: radial-gradient(circle 30vw at var(--x) var(--y), #000 0, rgba(0, 0, 0, .7) 38%, transparent 72%);
+  mask: radial-gradient(circle 30vw at var(--x) var(--y), #000 0, rgba(0, 0, 0, .7) 38%, transparent 72%);
+  animation: ac-balaye 11s ease-in-out infinite alternate, ac-allume 2.6s cubic-bezier(.2, .6, .2, 1) both;
+}
+.noel .ouverture.suit .eclaire { animation: ac-allume 2.6s cubic-bezier(.2, .6, .2, 1) both; }
+@keyframes ac-balaye { 0% { --x: 16%; --y: 44%; } 50% { --y: 36%; } 100% { --x: 84%; --y: 44%; } }
+@keyframes ac-allume { 0% { opacity: 0; } 30% { opacity: .15; } 38% { opacity: .95; } 44% { opacity: .35; } 100% { opacity: 1; } }
+.noel .ouverture .ombre { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5, 7, 13, .7), rgba(5, 7, 13, 0) 18%), linear-gradient(0deg, #05070D 0, rgba(5, 7, 13, .85) 18%, rgba(5, 7, 13, 0) 46%); }
+.noel .ouverture .entete.flottant { z-index: 6; background: none; }
+.noel .ouverture .texte { position: absolute; z-index: 5; left: var(--bord); right: var(--bord); bottom: 64px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.noel .ouverture h1 { font-size: clamp(64px, 10.4vw, 150px); letter-spacing: -.055em; line-height: .84; animation: ac-monte 1.3s 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+.noel .ouverture p { max-width: 400px; margin-top: 22px; font-size: 18px; color: rgba(228, 233, 245, .76); animation: ac-monte 1.3s 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+.noel .ouverture .actions { gap: 10px 26px; margin-top: 28px; animation: ac-monte 1.3s 1.55s cubic-bezier(.2, .7, .2, 1) both; }
+.noel .astuce { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(228, 233, 245, .55); white-space: nowrap; animation: ac-monte 1.3s 1.8s cubic-bezier(.2, .7, .2, 1) both; }
+.noel .astuce i { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); }
+.noel .astuce i::after { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: #FFE3B0; box-shadow: 0 0 14px 4px rgba(255, 214, 150, .6); }
+@keyframes ac-monte { from { opacity: 0; transform: translateY(20px); } }
+.noel .ac .congere { position: absolute; left: -2%; right: -2%; bottom: -1px; z-index: 4; width: auto; height: 46px; pointer-events: none; fill: none; background: radial-gradient(60% 100% at 12% 100%, #F4F6FA 0, #E6EAF2 55%, transparent 56%), radial-gradient(45% 90% at 42% 100%, #EEF1F6 0, #DCE2EC 55%, transparent 56%), radial-gradient(55% 110% at 74% 100%, #F4F6FA 0, #E2E7EF 55%, transparent 56%), radial-gradient(40% 80% at 98% 100%, #EEF1F6 0, #DCE2EC 55%, transparent 56%); filter: drop-shadow(0 -6px 14px rgba(0, 0, 0, .45)); }
+
+/* Pulls : le manège 3D */
+.noel .ac .vitrine-pulls { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: clamp(80px, 9vw, 140px) 0 clamp(80px, 8vw, 120px); text-align: center; background: radial-gradient(60% 50% at 50% 62%, rgba(231, 198, 135, .1), transparent 70%), radial-gradient(120% 80% at 50% 0, #0E1528 0, #05070D 70%); }
+.noel .ac .vitrine-pulls .mot { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 24px; }
+.noel .ac .vitrine-pulls h2 { font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.05em; line-height: .95; }
+.noel .ac .vitrine-pulls .mot p { font-size: 18px; color: #A3ACBD; }
+.noel .ac .vitrine-pulls > .blanc { position: relative; z-index: 4; }
+.noel .manege { --w: clamp(200px, 21vw, 340px); --r: calc(var(--w) * 1.9); position: relative; z-index: 2; width: 100%; height: calc(var(--w) * 1.32); margin-top: clamp(16px, 2.4vw, 40px); perspective: calc(var(--w) * 3.4); perspective-origin: 50% 20%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.noel .manege.tire { cursor: grabbing; }
+.noel .anneau { position: absolute; left: 50%; top: 0; width: var(--w); height: var(--w); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
+.noel .anneau .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.noel .anneau img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-box-reflect: below -6% linear-gradient(transparent 70%, rgba(255, 255, 255, .22)); filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .5)); }
+.noel .anneau .face:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.noel .manege .projecteur { position: absolute; left: 50%; top: calc(var(--w) * -.35); width: calc(var(--w) * 2.4); height: calc(var(--w) * 1.7); transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(70, 88, 140, .55), rgba(40, 52, 92, .25) 55%, transparent); }
+.noel .manege .plancher { position: absolute; left: 50%; top: calc(var(--w) * .9); width: min(100vw, calc(var(--w) * 3.4)); height: calc(var(--w) * .5); transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(231, 198, 135, .22), rgba(231, 198, 135, .05) 60%, transparent); }
+.noel .ac .legende { position: relative; z-index: 4; display: flex; flex-direction: column; gap: 4px; min-height: 52px; margin: 0 0 28px; }
+.noel .ac .legende b { font-size: 20px; font-weight: 600; }
+.noel .ac .legende span { font-size: 16px; color: #E7C687; }
+
+.noel .ac .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; }
+.noel .ac .meta b { font-weight: 600; }
+.noel .ac .meta span { color: rgba(255, 226, 220, .72); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Bonnet */
+.noel .assorti { padding: 140px 0; }
+.noel .assorti .bloc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: #0B0F1A; }
+.noel .assorti .texte { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 64px; }
+.noel .assorti h2 { font-size: clamp(40px, 4.6vw, 68px); letter-spacing: -.045em; line-height: .95; }
+.noel .assorti p { max-width: 380px; font-size: 18px; color: #A3ACBD; }
+.noel .assorti .choix { display: flex; gap: 10px; margin-top: 0; }
+.noel .assorti .choix button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; min-width: 0; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #EEF1F6; font-size: 15px; font-weight: 500; transition: border-color .25s, background .25s; }
+.noel .assorti .choix button:hover { border-color: rgba(255, 255, 255, .5); }
+.noel .assorti .choix button[aria-pressed=true] { border-color: #fff; background: rgba(255, 255, 255, .08); color: #fff; }
+.noel .assorti .choix i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .4); }
+.noel .assorti .studio { position: relative; min-height: 560px; overflow: hidden; background: radial-gradient(70% 60% at 50% 38%, #2B3450 0, #141A2A 52%, #0B0F1A 100%); }
+.noel .assorti .studio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14% 16% 18%; animation: ac-fondu .6s cubic-bezier(.2, .7, .2, 1); }
+@keyframes ac-fondu { from { opacity: 0; transform: scale(.97); } }
+
+/* Manifeste */
+.noel .manifeste { position: relative; overflow: hidden; padding: 150px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.noel .manifeste .grille { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.noel .manifeste .signe { display: flex; flex-direction: column; gap: clamp(28px, 3vw, 44px); }
+.noel .manifeste .signe svg { width: min(100%, 620px); height: auto; margin-top: clamp(40px, 5vw, 80px); color: #fff; filter: drop-shadow(0 0 40px rgba(231, 198, 135, .18)); }
+.noel .manifeste h2 { font-size: clamp(40px, 5vw, 76px); letter-spacing: -.05em; line-height: .92; }
+.noel .manifeste .mots { display: flex; flex-direction: column; gap: 18px; padding-top: 10px; font-size: 18px; color: #A3ACBD; }
+.noel .manifeste .mots p:first-child { color: #EEF1F6; font-size: 22px; line-height: 1.4; }
+
+@media (max-width: 760px) {
+  .noel .manege { --w: 190px; --r: calc(var(--w) * 1.75); }
+  .noel .ac .vitrine-pulls .mot p { font-size: 16px; }
+  .noel .ouverture { height: min(740px, 100svh); min-height: 540px; cursor: default; }
+  .noel .ouverture .grand { display: none; }
+  .noel .ouverture .petit { display: block; top: 90px; height: auto; aspect-ratio: 1100 / 558; bottom: auto; }
+  .noel .ouverture .texte { bottom: 30px; flex-direction: column; align-items: flex-start; gap: 26px; }
+  .noel .ouverture h1 { font-size: clamp(56px, 19vw, 92px); }
+  .noel .ouverture p { font-size: 17px; }
+  .noel .ouverture .actions { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
+  .noel .ouverture .actions .souligne { justify-content: center; }
+  .noel .astuce { display: none; }
+  .noel .ouverture .ombre { background: linear-gradient(0deg, #05070D 0, rgba(5, 7, 13, .9) 40%, rgba(5, 7, 13, 0) 62%); }
+  .noel .guirlande { top: 78px; height: 60px; }
+  .noel .ac .meta { flex-direction: column; gap: 2px; font-size: 15px; }
+  .noel .assorti { padding: 90px 0; }
+  .noel .assorti .bloc { grid-template-columns: minmax(0, 1fr); }
+  .noel .assorti .texte { order: 2; padding: 32px 22px 36px; }
+  .noel .assorti .studio { min-height: 340px; }
+  .noel .manifeste { padding: 90px 0; }
+  .noel .manifeste .grille { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .noel .manifeste .mots { padding-top: 0; font-size: 17px; }
+  .noel .manifeste .mots p:first-child { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel .ac *, .noel .ac *::before, .noel .ac *::after { animation: none !important; transition: none !important; }
+  .noel .ouverture .eclaire { -webkit-mask: none; mask: none; }
+}
+@media (hover: none) {
+  .noel .astuce { display: none; }
+}
