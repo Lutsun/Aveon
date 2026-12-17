@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart, type CartItem } from '../context/CartContext';
 import { Bandeau, Entete, Pied, useTitre } from './Communs';
 import { Quantite } from './Produit';
-import { imageSuspendue, nom, photo, photos, prix } from './produits';
+import { nom, photo, photos, prix } from './produits';
 
 const manque = (a: CartItem) => {
   const t = a.product.tailles?.length > 0 && !a.size, c = a.product.couleurs?.length > 0 && !a.color;
@@ -12,7 +12,7 @@ const manque = (a: CartItem) => {
 
 export function Vignette({ article }: { article: CartItem }) {
   const p = article.product;
-  return <img className={imageSuspendue(p) ? 'vignette' : 'vignette photo'} src={imageSuspendue(p) ?? photo(photos(p)[0], 240)} alt="" />;
+  return <img className="vignette" src={photo(photos(p)[0], 240)} alt="" />;
 }
 
 export function Ligne({ article, surLien }: { article: CartItem; surLien?: () => void }) {

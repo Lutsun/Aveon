@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Article from './Article';
-import { Bandeau, Entete, Pied, useTitre } from './Communs';
+import { Entete, Pied, useTitre } from './Communs';
 import Neige from './Neige';
-import { photo, photos, rayon, SORTIE, useProduits } from './produits';
+import { rayon, SORTIE, useProduits } from './produits';
 
 const RAYONS = [['tout', 'Tout'], ['tshirts', 'T-shirts'], ['bonnets', 'Bonnets'], ['pulls', 'Pulls']] as const;
 
@@ -24,8 +24,6 @@ export default function Collection() {
     return l;
   }, [produits, choix, tri]);
   const pullsSortis = produits?.some((p) => rayon(p) === 'pulls') ?? false;
-  // Le pull mis en avant dans le bandeau : le premier des pulls en stock
-  const vedette = produits?.find((p) => rayon(p) === 'pulls' && p.stock > 0 && photos(p).length > 1);
   const compte = (r: string) => (produits ?? []).filter((p) => r === 'tout' || rayon(p) === r).length;
 
   // Arrivée par un lien « Pulls » ou « Bonnets » : on descend directement à la guirlande
@@ -48,16 +46,10 @@ export default function Collection() {
   return (
     <>
       <Entete />
-      <Bandeau
-        titre="La collection de Noël"
-        texte="Les pulls du Winter Drop, les t-shirts et les bonnets AVEON, à offrir ou à garder."
-        decor={vedette && (
-          <div className="vedette" aria-hidden="true">
-            <img className="arriere" src={photo(photos(vedette)[1] ?? photos(vedette)[0], 700)} alt="" />
-            <img className="avant" src={photo(photos(vedette)[0], 700)} alt="" />
-          </div>
-        )}
-      />
+      <div className="tete-liste">
+        <h1 className="titre">La collection de Noël</h1>
+        {produits && <span className="total">{liste.length} pièce{liste.length > 1 ? 's' : ''}</span>}
+      </div>
 
       <div className="barre" ref={barre}>
         <div className="onglets" role="group" aria-label="Filtrer la collection">
@@ -86,7 +78,7 @@ export default function Collection() {
             <button type="button" className="bouton" onClick={recharger}>Réessayer</button>
           </div>
         ) : (
-          <main className={choix === 'bonnets' ? 'corde que-bonnets' : 'corde'} aria-busy={!produits}>
+          <main className="corde" aria-busy={!produits}>
             {produits ? pieces : Array.from({ length: 8 }, (_, i) => <div key={i} className="piece attente" />)}
           </main>
         )}

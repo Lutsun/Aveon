@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { API_URL } from '../config/api';
 import { useCart } from '../context/CartContext';
-import Article, { intitule, Suspendu } from './Article';
+import Article, { intitule } from './Article';
 import { Entete, Pied, Souci, useTitre } from './Communs';
 import Neige from './Neige';
-import { couleurUnique, grande, imageSuspendue, nom, photo, photos, prix, rayon, useProduits, type Product } from './produits';
+import { couleurUnique, grande, nom, photo, photos, prix, rayon, useProduits, type Product } from './produits';
 
 const MEME_RAYON = { tshirts: 'D’autres t-shirts', bonnets: 'Aussi sur la guirlande', pulls: 'D’autres pulls' };
 
@@ -63,36 +63,25 @@ export default function Produit() {
     addToCart(produit, quantite, tailleChoisie || undefined, couleurChoisie || undefined);
   };
 
-  const suspendu = imageSuspendue(produit);
-  // Les pulls se montrent seulement de face et de dos, en grand
-  const guirlande = rayon(produit) !== 'pulls';
-  const decalage = guirlande ? 1 : 0;
-  const legende = (i: number) => (guirlande ? `photo ${i + 1}` : ['Devant', 'Dos'][i] ?? `Photo ${i + 1}`);
+  // Seulement les photos : devant et dos pour les pulls
+  const pull = rayon(produit) === 'pulls';
+  const legende = (i: number) => (pull ? ['Devant', 'Dos'][i] ?? `Photo ${i + 1}` : `Photo ${i + 1}`);
 
   return (
     <>
       <Entete />
       <main className="fiche">
-        <div className={`vitrine${guirlande ? '' : ' studio-pull'}`}>
+        <div className="vitrine studio-pull">
           <Neige className="neige" flocons={110} taille={8} vitesse={0.6} />
-          {guirlande && vue === 0 ? (
-            <div className={`accrochage rayon-${rayon(produit)}`} key="accroche"><Suspendu produit={produit} priorite /></div>
-          ) : (
-            <div className="tirage" key={vue}>
-              <img src={grande(images[vue - decalage])} alt={`${intitule(produit)}, ${legende(vue - decalage)}`} />
-            </div>
-          )}
-          {(guirlande ? suspendu || images.length > 1 : images.length > 1) && (
+          <div className="tirage" key={vue}>
+            <img src={grande(images[vue])} alt={`${intitule(produit)}, ${legende(vue).toLowerCase()}`} />
+          </div>
+          {images.length > 1 && (
             <div className="vues" role="group" aria-label="Photos">
-              {guirlande && (
-                <button type="button" aria-pressed={vue === 0} aria-label="Sur la guirlande" onClick={() => setVue(0)}>
-                  <img src={suspendu ?? photo(images[0], 160)} alt="" />
-                </button>
-              )}
               {images.map((u, i) => (
-                <button key={u} type="button" aria-pressed={vue === i + decalage} aria-label={legende(i)} onClick={() => setVue(i + decalage)}>
+                <button key={u} type="button" aria-pressed={vue === i} aria-label={legende(i)} onClick={() => setVue(i)}>
                   <img src={photo(u, 240)} alt="" />
-                  {!guirlande && <span>{legende(i)}</span>}
+                  {pull && <span>{legende(i)}</span>}
                 </button>
               ))}
             </div>

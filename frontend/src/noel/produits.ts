@@ -7,19 +7,17 @@ export type { Product };
 export type Rayon = 'tshirts' | 'bonnets' | 'pulls';
 
 /*
- * Produits qui ont leur image « accrochée à la guirlande » dans /public/noel/p/<_id>.webp.
- * Un produit absent de cette liste (par exemple un nouveau pull) s'affiche avec sa
- * photo normale, épinglée à la guirlande.
+ * Produits dont les photos détourées (sans fond blanc) sont dans /public/noel/d/<_id>-<n>.webp,
+ * pour qu'ils se posent sur le fond de nuit comme les pulls. Un produit absent de cette liste
+ * garde ses photos Cloudinary.
  */
-const SUSPENDUS = new Set([
+const DETOURES = new Set([
   '6ae780863004b46e5318832e', '6ae787305f47caf317bccf23', '6ae78731c2a45043ceb9f756', '6ae787323b8bd509f9a55538',
   '6ae787332fb92b1408d38e04', '6ae7873450c886f895f3687c', '6ae7873571c4ee5058ce2cd2', '6ae7873643f268e90d1e0a96',
   '6ae78ac7fca0dde376c13823', '6ae78ac8e44978087368970f', '6a49a73085c042b42446f8bb', '6a49b15e5725210bb38f32dc',
   '6a49b20f5725210bb38f32dd', '6a49b2955725210bb38f32de', '6a49b3645725210bb38f32df', '6a49b4425725210bb38f32e0',
   '6a49b4fd5725210bb38f32e1', '69b59d432629c222bc8e2120', '69dbc2c4c257b5b2b7f9d8bb', '69dbc5a6c257b5b2b7f9d8bc',
 ]);
-
-export const imageSuspendue = (p: Product) => (SUSPENDUS.has(p._id) ? `/noel/p/${p._id}.webp` : null);
 
 /** Photo Cloudinary redimensionnée et compressée. */
 export const photo = (url: string | undefined, largeur: number) =>
@@ -30,8 +28,8 @@ export const grande = (url: string | undefined) =>
   (url ?? '').replace('/image/upload/', '/image/upload/f_auto,q_auto:best,c_limit,w_1400/');
 
 export const photos = (p: Product): string[] => {
-  const liste = p.images?.length ? p.images : [p.imageUrl || p.image];
-  return [...new Set(liste.filter(Boolean))];
+  const liste = [...new Set((p.images?.length ? p.images : [p.imageUrl || p.image]).filter(Boolean))];
+  return DETOURES.has(p._id) ? liste.map((_, i) => `/noel/d/${p._id}-${i}.webp`) : liste;
 };
 
 export const prix = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n).replace(/\s/g, '\u00a0')}\u00a0F`;

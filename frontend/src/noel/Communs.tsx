@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { Instagram, ShoppingBag } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTiktok } from '@fortawesome/free-brands-svg-icons';
 import { useCart } from '../context/CartContext';
 import Logo from './Logo';
 import Guirlande from './Guirlande';
@@ -8,6 +11,17 @@ import Neige from './Neige';
 export const WHATSAPP = '221777203162';
 export const lienWhatsapp = (texte: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
 const CONTACT = lienWhatsapp("Salut AVEON ! J'ai une question.");
+const INSTAGRAM = 'https://www.instagram.com/aveondakar/';
+const TIKTOK = 'https://www.tiktok.com/@aveondakar';
+
+function Reseaux() {
+  return (
+    <>
+      <a className="icone" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="AVEON sur Instagram"><Instagram size={20} strokeWidth={1.8} /></a>
+      <a className="icone" href={TIKTOK} target="_blank" rel="noopener noreferrer" aria-label="AVEON sur TikTok"><FontAwesomeIcon icon={faTiktok} style={{ width: 18, height: 18 }} /></a>
+    </>
+  );
+}
 
 export function useTitre(titre: string) {
   useEffect(() => { document.title = `${titre} | AVEON Dakar`; }, [titre]);
@@ -26,7 +40,11 @@ export function Entete({ flottant = false, children }: { flottant?: boolean; chi
         <Link className="grand-ecran" to="/collection?rayon=pulls">Pulls</Link>
         <Link className="grand-ecran" to="/collection?rayon=bonnets">Bonnets</Link>
         {children}
-        <button type="button" onClick={() => setIsCartOpen(true)}>{n ? `Panier (${n})` : 'Panier'}</button>
+        <span className="reseaux grand-ecran"><Reseaux /></span>
+        <button type="button" className="icone sac" onClick={() => setIsCartOpen(true)} aria-label={n ? `Panier, ${n} article${n > 1 ? 's' : ''}` : 'Panier'}>
+          <ShoppingBag size={22} strokeWidth={1.8} />
+          {n > 0 && <span className="compte">{n}</span>}
+        </button>
       </nav>
       {!flottant && <Guirlande />}
     </header>
@@ -34,31 +52,51 @@ export function Entete({ flottant = false, children }: { flottant?: boolean; chi
 }
 
 export function Pied({ compact = false }: { compact?: boolean }) {
-  const liens = (
-    <div className="liens">
-      <Logo height={18} />
+  const annee = new Date().getFullYear();
+  const bas = (
+    <div className="bas">
+      <span>© {annee} AVEON, Dakar</span>
       <span>Vision on, pression none.</span>
-      <Link to="/collection">Collection</Link>
-      <a href={CONTACT} target="_blank" rel="noopener noreferrer">Contact</a>
-      <a href="https://www.instagram.com/aveondakar/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.tiktok.com/@aveondakar" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <span>© {new Date().getFullYear()} AVEON</span>
+      <span className="reseaux"><Reseaux /></span>
     </div>
   );
-  if (compact) return <footer className="pied compact">{liens}</footer>;
+  if (compact) return <footer className="pied compact">{bas}</footer>;
   return (
     <footer className="pied">
-      <img src="/noel/boule.webp" alt="Boule de Noël rouge AVEON suspendue à une branche de sapin enneigée" loading="lazy" />
-      <div className="voile" aria-hidden="true" />
-      <div className="contenu">
-        <h2 className="titre">Joyeux Noël et bonne année.</h2>
-        {liens}
+      <Neige className="neige" flocons={40} taille={8} vitesse={0.4} />
+      <div className="haut">
+        <div className="voeux">
+          <Logo height={46} />
+          <p className="titre">Joyeux Noël et bonne année.</p>
+          <a className="bouton" href={CONTACT} target="_blank" rel="noopener noreferrer">Nous écrire sur WhatsApp</a>
+        </div>
+        <nav className="colonnes" aria-label="Pied de page">
+          <div>
+            <h2>Boutique</h2>
+            <Link to="/collection?rayon=pulls">Pulls</Link>
+            <Link to="/collection?rayon=tshirts">T-shirts</Link>
+            <Link to="/collection?rayon=bonnets">Bonnets</Link>
+            <Link to="/collection">Toute la collection</Link>
+          </div>
+          <div>
+            <h2>Commander</h2>
+            <p>Paiement à la livraison, en espèces ou par Mobile Money.</p>
+            <p>Livraison gratuite dès 20&nbsp;000&nbsp;F.</p>
+          </div>
+          <div>
+            <h2>Suivre AVEON</h2>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><Instagram size={18} strokeWidth={1.8} /> Instagram</a>
+            <a href={TIKTOK} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faTiktok} style={{ width: 16, height: 16 }} /> TikTok</a>
+          </div>
+        </nav>
       </div>
+      <div className="signature" aria-hidden="true"><Logo height={400} /></div>
+      {bas}
     </footer>
   );
 }
 
-/** Bandeau de titre des pages : velours rouge, neige et filet doré, comme l'annonce de l'accueil. */
+/** Titre des pages : sobre, aligné à gauche, sur le fond de nuit. */
 export function Bandeau({ titre, texte, children, decor }: { titre: string; texte?: React.ReactNode; children?: React.ReactNode; decor?: React.ReactNode }) {
   return (
     <section className={decor ? 'bandeau avec-decor' : 'bandeau'}>

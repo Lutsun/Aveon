@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Entete, Pied, useTitre } from './Communs';
 import Guirlande from './Guirlande';
+import Logo from './Logo';
 import Neige from './Neige';
-import { nom, photo, photos, prix, rayon, SORTIE, useProduits } from './produits';
+import { nom, photo, photos, prix, rayon, SORTIE, useProduits, type Product } from './produits';
 import './accueil.css';
 
 const BONNETS = [
@@ -11,50 +12,105 @@ const BONNETS = [
   { id: '6ae78ac8e44978087368970f', nom: 'Blanc', image: 'bonnet-blanc', pastille: '#F2F2F0' },
 ];
 
-// Le feston doré de l'annonce et ses boules suspendues
-const LUMIERES = Array.from({ length: 30 }, (_, i) => {
-  const u = (i + 0.5) / 30, t = (u % 0.5) * 2;
-  const y = u < 0.5 ? (1 - t) * (1 - t) * 4 + 2 * t * (1 - t) * 46 + t * t * 18 : (1 - t) * (1 - t) * 18 + 2 * t * (1 - t) * -10 + t * t * 4;
-  return { x: `${(u * 100).toFixed(2)}%`, y: `${(y * 2).toFixed(1)}px`, d: `${((i * 0.41) % 2.8).toFixed(2)}s` };
-});
-const BOULES = ([
-  ['6%', 150, 64, 'rouge'], ['14%', 70, 44, 'or'], ['22%', 200, 52, 'nuit'], ['31%', 96, 38, 'rouge'],
-  ['69%', 70, 40, 'or'], ['77%', 210, 60, 'rouge'], ['86%', 80, 46, 'nuit'], ['94%', 170, 56, 'or'],
-] as const).map(([x, l, s, g], i) => ({ x, l, s, g, t: 3.2 + (i % 3) * 0.7, d: -i * 0.9 }));
+/** Les pulls en manège 3D : il tourne seul, se fait tourner à la main, et le pull de face s'éclaire. */
+function Manege({ pulls }: { pulls: Product[] }) {
+  const scene = useRef<HTMLDivElement>(null);
+  const anneau = useRef<HTMLDivElement>(null);
+  const [face, setFace] = useState(0);
 
-type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
+  useEffect(() => {
+    const el = scene.current, a = anneau.current;
+    if (!el || !a) return;
+    const faces = [...a.children] as HTMLElement[];
+    const n = faces.length, pas = 360 / n;
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let angle = 0, elan = 0, cible = 0, prochain = 0, avant = -1, id = 0, visible = false, survol = false;
+    let tire: { x: number; a: number; dernier: number } | null = null, bouge = false;
 
-function Feston() {
+    const dessine = () => {
+      a.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${angle}deg)`;
+      let devant = 0, meilleur = -2;
+      faces.forEach((f, i) => {
+        const c = Math.cos(((i * pas + angle) * Math.PI) / 180);
+        if (c > meilleur) { meilleur = c; devant = i; }
+        const v = Math.max(0, c);
+        f.style.filter = `brightness(${(0.35 + 0.65 * v ** 3).toFixed(3)})`;
+      });
+      if (devant !== avant) { avant = devant; setFace(devant); }
+    };
+    // Il tourne d'un pull, marque une pause, puis repart ; après un geste il se cale sur le pull le plus proche.
+    const boucle = (t: number) => {
+      if (!tire) {
+        if (Math.abs(elan) > 0.08) {
+          angle += elan;
+          elan *= 0.92;
+          cible = Math.round(angle / pas) * pas;
+          prochain = t + 3200;
+        } else {
+          if (!calme && !survol && t > prochain) { cible -= pas; prochain = t + 2800; }
+          angle += (cible - angle) * 0.07;
+        }
+      }
+      dessine();
+      id = visible ? requestAnimationFrame(boucle) : 0;
+    };
+    const vue = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !id) id = requestAnimationFrame(boucle);
+    });
+    vue.observe(el);
+    dessine();
+
+    const appuie = (e: PointerEvent) => { tire = { x: e.clientX, a: angle, dernier: e.clientX }; bouge = false; };
+    const glisse = (e: PointerEvent) => {
+      if (!tire) return;
+      const dx = e.clientX - tire.x;
+      if (Math.abs(dx) > 6 && !bouge) { bouge = true; el.setPointerCapture(e.pointerId); el.classList.add('tire'); }
+      angle = tire.a + dx * 0.22;
+      elan = (e.clientX - tire.dernier) * 0.22;
+      tire.dernier = e.clientX;
+    };
+    const lache = () => { tire = null; el.classList.remove('tire'); };
+    const clic = (e: MouseEvent) => { if (bouge) { e.preventDefault(); e.stopPropagation(); bouge = false; } };
+    const entre = () => { survol = true; }, sort = () => { survol = false; };
+    el.addEventListener('pointerdown', appuie);
+    el.addEventListener('pointermove', glisse);
+    el.addEventListener('pointerup', lache);
+    el.addEventListener('pointercancel', lache);
+    el.addEventListener('click', clic, true);
+    a.addEventListener('pointerenter', entre);
+    a.addEventListener('pointerleave', sort);
+    return () => {
+      cancelAnimationFrame(id); vue.disconnect();
+      el.removeEventListener('pointerdown', appuie); el.removeEventListener('pointermove', glisse);
+      el.removeEventListener('pointerup', lache); el.removeEventListener('pointercancel', lache);
+      el.removeEventListener('click', clic, true);
+      a.removeEventListener('pointerenter', entre); a.removeEventListener('pointerleave', sort);
+    };
+  }, [pulls.length]);
+
+  const p = pulls[face];
   return (
     <>
-      <div className="feston" aria-hidden="true">
-        <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-          <path d="M0 4 Q25 46 50 18 T100 4" fill="none" stroke="#C99A4A" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
-          <path d="M0 0 Q25 34 50 10 T100 0" fill="none" stroke="#7A5A24" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-        </svg>
-        {LUMIERES.map((a, i) => <span key={i} style={{ left: a.x, top: a.y, '--d': a.d } as Vars} />)}
-      </div>
-      {BOULES.map((b, i) => (
-        <div key={i} className="boule" aria-hidden="true" style={{ left: b.x, '--l': `${b.l}px`, '--s': `${b.s}px`, '--t': `${b.t}s`, '--d': `${b.d}s` } as Vars}>
-          <i />
-          <svg viewBox="0 0 40 50">
-            <rect x="15" y="0" width="10" height="7" rx="1.5" fill="#D9B46A" />
-            <circle cx="20" cy="29" r="19" fill={`url(#boule-${b.g})`} />
-            <ellipse cx="13" cy="21" rx="5" ry="7" fill="#fff" opacity=".32" transform="rotate(-25 13 21)" />
-            <path d="M3 33c7 4.5 27 4.5 34 0" stroke="rgba(255,236,190,.55)" strokeWidth="1" fill="none" />
-          </svg>
+      <div ref={scene} className="manege" style={{ '--n': pulls.length } as Vars}>
+        <div className="projecteur" aria-hidden="true" />
+        <div className="plancher" aria-hidden="true" />
+        <div ref={anneau} className="anneau">
+          {pulls.map((x, i) => (
+            <Link key={x._id} to={`/produit/${x._id}`} className="face" style={{ transform: `rotateY(${(i * 360) / pulls.length}deg) translateZ(var(--r))` }} draggable={false} tabIndex={i === face ? 0 : -1} aria-hidden={i !== face}>
+              <img src={photo(photos(x)[0], 600)} alt={nom(x)} draggable={false} />
+            </Link>
+          ))}
         </div>
-      ))}
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <defs>
-          <radialGradient id="boule-rouge" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#FF5A5F" /><stop offset=".45" stopColor="#C21A24" /><stop offset="1" stopColor="#4A0509" /></radialGradient>
-          <radialGradient id="boule-or" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#FFF1C8" /><stop offset=".45" stopColor="#D9AE5C" /><stop offset="1" stopColor="#6B4A16" /></radialGradient>
-          <radialGradient id="boule-nuit" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#8FA2D6" /><stop offset=".45" stopColor="#22305C" /><stop offset="1" stopColor="#070C1C" /></radialGradient>
-        </defs>
-      </svg>
+      </div>
+      <p className="legende" aria-live="polite">
+        {p && <><b>{nom(p)}</b><span>{p.stock > 0 ? prix(p.prix) : 'Épuisé'}</span></>}
+      </p>
     </>
   );
 }
+
+type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 
 /** Ouverture : la maille AVEON sous un projecteur qui suit la souris, ou balaie tout seul. */
 function Ouverture() {
@@ -83,7 +139,6 @@ function Ouverture() {
       <div className="texte">
         <div>
           <h1>Winter Drop</h1>
-          <p>La nouveauté de fin d’année AVEON : le pull de Noël, rouge et écru.</p>
           <div className="actions">
             <Link className="blanc" to="/collection?rayon=pulls">Découvrir les pulls</Link>
             <Link className="souligne" to="/collection">Toute la boutique</Link>
@@ -107,43 +162,18 @@ export default function Accueil() {
     <div className="ac">
       <Ouverture />
 
-      <section className="annonce-pulls velours" aria-labelledby="annonce-titre">
-        <div className="halo" style={{ width: 520, height: 520, left: '50%', top: '50%', margin: '-260px 0 0 -260px', opacity: 0.55 }} />
-        <Feston />
-        <Neige className="neige" flocons={50} taille={10} vitesse={0.5} />
+      <section className="vitrine-pulls" id="pulls" aria-labelledby="pulls-titre">
+        <Neige className="neige" flocons={70} taille={10} vitesse={0.45} />
         <div className="mot">
-          <h2 id="annonce-titre">{pulls.length ? 'Les pulls AVEON sont arrivés.' : 'Les pulls AVEON arrivent.'}</h2>
-          <p>Rouge et écru, le logo tricoté sur la poitrine. Juste à temps pour les fêtes.</p>
-          <a className="blanc" href="#pulls">Découvrir les pulls</a>
+          <h2 id="pulls-titre">{pulls.length ? 'Les pulls AVEON sont arrivés.' : 'Les pulls AVEON arrivent.'}</h2>
+          <p>
+            {pulls.length
+              ? `${pulls.length} modèles, du M au 3XL, ${prix(Math.min(...pulls.map((p) => p.prix)))}.`
+              : `${SORTIE} Les modèles et les tailles seront affichés ici.`}
+          </p>
         </div>
-      </section>
-      <div className="filet" />
-
-      <section className="rayon-pulls velours" id="pulls">
-        <Neige className="neige" flocons={80} taille={12} vitesse={0.45} />
-        <div className="bord">
-          <div className="tete">
-            <div>
-              <h2>Les pulls de Noël</h2>
-              <p>
-                {pulls.length
-                  ? `${pulls.length > 1 ? `${pulls.length} modèles, à partir de` : `${nom(pulls[0])},`} ${prix(Math.min(...pulls.map((p) => p.prix)))}.`
-                  : `${SORTIE} Les modèles et les tailles seront affichés ici.`}
-              </p>
-            </div>
-            {pulls.length > 0 && <Link className="souligne" to="/collection?rayon=pulls">Voir tous les pulls</Link>}
-          </div>
-          {pulls.length > 0 && (
-            <div className="rail">
-              {pulls.slice(0, 3).map((p) => (
-                <Link key={p._id} className="carte" to={`/produit/${p._id}`}>
-                  <div className="studio"><img src={photo(photos(p)[0], 800)} alt={nom(p)} loading="lazy" /></div>
-                  <div className="meta"><b>{nom(p)}</b><span>{p.stock > 0 ? prix(p.prix) : 'Épuisé'}</span></div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
+        {pulls.length > 0 && <Manege pulls={pulls} />}
+        {pulls.length > 0 && <Link className="blanc" to="/collection?rayon=pulls">Voir tous les pulls</Link>}
       </section>
 
       <section className="assorti" id="bonnets">
@@ -172,7 +202,10 @@ export default function Accueil() {
       <section className="manifeste" id="about">
         <Neige className="neige" flocons={50} taille={10} vitesse={0.45} />
         <div className="bord grille">
-          <h2>Vision on, pression none.</h2>
+          <div className="signe">
+            <Logo height={150} />
+            <h2>Vision on, pression none.</h2>
+          </div>
           <div className="mots">
             <p>AVEON est plus qu’un vêtement. C’est un état d’esprit. Un mouvement.</p>
             <p>
