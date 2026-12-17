@@ -97,7 +97,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return prevCart;
         }
         
-        updatedCart[existingItemIndex].quantity = newQuantity;
+        updatedCart[existingItemIndex] = { ...updatedCart[existingItemIndex], quantity: newQuantity };
         
         setToast({
           message: `Quantité mise à jour : ${newQuantity} ${product.nom}`,
